@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183b3a" />
+    <title>StaffHub | Departments</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="StaffHub home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>StaffHub</span>
+      </a>
+      <nav
+        class="primary-nav"
+        aria-label="Primary navigation"
+        data-auth-nav
+        hidden
+      >
+        <a
+          class="nav-link is-active"
+          href="#departments"
+          data-view="departments"
+          aria-current="page"
+          >Departments</a
+        >
+        <a class="nav-link" href="#employees" data-view="employees"
+          >Employees</a
+        >
+      </nav>
+      <div class="account-controls" data-account-controls hidden>
+        <span class="account-identity" data-account-identity></span>
+        <button class="account-logout" type="button" data-logout>
+          Sign out
+        </button>
+      </div>
+      <div class="service-status" data-health role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Checking service</span>
+      </div>
+    </header>
+
+    <main class="login-shell" data-login-screen>
+      <section class="login-panel" aria-labelledby="login-title">
+        <p class="eyebrow">STAFFHUB ACCESS</p>
+        <h1 id="login-title">Sign in</h1>
+        <p class="lede">Use your StaffHub account to continue.</p>
+        <form class="login-form" data-login-form novalidate>
+          <div class="login-field">
+            <label for="login-username">Username</label>
+            <input
+              id="login-username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="login-field">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <p
+            class="login-feedback"
+            data-login-feedback
+            role="alert"
+            aria-live="assertive"
+          ></p>
+          <button
+            class="primary-button login-submit"
+            type="submit"
+            data-login-submit
+          >
+            Sign in
+          </button>
+        </form>
+        <p class="demo-accounts">
+          Demo accounts: <code>hr / hr123</code> and
+          <code>viewer / viewer123</code>
+        </p>
+      </section>
+    </main>
+
+    <main class="page-shell" data-app-shell hidden>
+      <section id="departments" class="view" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PEOPLE OPERATIONS</p>
+            <h1 id="page-title">Departments</h1>
+            <p class="lede">A clear view of your teams and where they work.</p>
+          </div>
+          <div class="summary" aria-label="Department count">
+            <span class="summary-value" data-department-total>--</span>
+            <span class="summary-label">departments</span>
+          </div>
+        </div>
+
+        <section
+          class="form-panel"
+          aria-labelledby="new-department-title"
+          data-requires-hr
+          hidden
+        >
+          <div class="form-heading">
+            <div>
+              <p class="eyebrow">DIRECTORY MANAGEMENT</p>
+              <h2 id="new-department-title">New Department</h2>
+            </div>
+            <span class="table-caption">Create</span>
+          </div>
+          <form data-department-form novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="department-code">Code</label>
+                <input
+                  id="department-code"
+                  name="code"
+                  type="text"
+                  minlength="2"
+                  maxlength="8"
+                  pattern="[A-Z0-9]+"
+                  autocomplete="off"
+                  aria-describedby="department-code-error"
+                  required
+                />
+                <span
+                  id="department-code-error"
+                  class="field-error"
+                  data-field-error="code"
+                ></span>
+              </div>
+              <div class="field">
+                <label for="department-name">Name</label>
+                <input
+                  id="department-name"
+                  name="name"
+                  type="text"
+                  minlength="2"
+                  maxlength="80"
+                  autocomplete="organization"
+                  aria-describedby="department-name-error"
+                  required
+                />
+                <span
+                  id="department-name-error"
+                  class="field-error"
+                  data-field-error="name"
+                ></span>
+              </div>
+              <div class="field">
+                <label for="department-location"
+                  >Location <span class="optional">Optional</span></label
+                >
+                <input
+                  id="department-location"
+                  name="location"
+                  type="text"
+                  maxlength="100"
+                  aria-describedby="department-location-error"
+                />
+                <span
+                  id="department-location-error"
+                  class="field-error"
+                  data-field-error="location"
+                ></span>
+              </div>
+              <button
+                class="primary-button"
+                type="submit"
+                data-submit-department
+              >
+                <span aria-hidden="true">+</span>
+                Add department
+              </button>
+            </div>
+            <p
+              class="form-feedback"
+              data-create-feedback
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </section>
+
+        <div class="table-frame">
+          <div class="table-heading">
+            <h2>Department directory</h2>
+            <span class="table-caption">Seed data</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Department</th>
+                  <th scope="col">Code</th>
+                  <th scope="col">Location</th>
+                  <th scope="col" class="numeric">Employees</th>
+                  <th scope="col" data-department-actions-header>
+                    <span class="visually-hidden">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody data-department-body>
+                <tr>
+                  <td class="table-message" colspan="5">
+                    Loading departments...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p
+            class="table-feedback"
+            data-feedback
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </section>
+
+      <section
+        id="employees"
+        class="view"
+        aria-labelledby="employees-title"
+        hidden
+      >
+        <div class="page-heading employee-page-heading">
+          <div>
+            <p class="eyebrow">TEAM DIRECTORY</p>
+            <h1 id="employees-title" data-employee-heading>Employees</h1>
+            <p class="lede" data-employee-subtitle>
+              Choose a department to view its employees.
+            </p>
+          </div>
+          <button class="secondary-button" type="button" data-back-departments>
+            <span aria-hidden="true">&#8592;</span>
+            Departments
+          </button>
+        </div>
+
+        <div data-employee-directory hidden>
+          <form class="employee-filters" data-employee-filters>
+            <div class="filter-field search-field">
+              <label for="employee-search">Search name or email</label>
+              <input
+                id="employee-search"
+                type="search"
+                name="search"
+                maxlength="120"
+                placeholder="Search employees"
+              />
+            </div>
+            <div class="filter-field">
+              <label for="employment-type-filter">Employment type</label>
+              <select id="employment-type-filter" name="employmentType">
+                <option value="">All types</option>
+                <option value="FULL_TIME">Full time</option>
+                <option value="PART_TIME">Part time</option>
+                <option value="CONTRACT">Contract</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="active-filter">Status</label>
+              <select id="active-filter" name="active">
+                <option value="">All employees</option>
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+              </select>
+            </div>
+            <button class="primary-button filter-button" type="submit">
+              Apply filters
+            </button>
+            <button
+              class="secondary-button filter-button"
+              type="button"
+              data-clear-filters
+            >
+              Clear
+            </button>
+          </form>
+
+          <div class="table-frame">
+            <div class="table-heading">
+              <h2>Employee directory</h2>
+              <div class="table-actions">
+                <span class="table-caption" data-employee-count
+                  >0 employees</span
+                >
+                <button
+                  class="primary-button compact-button"
+                  type="button"
+                  data-new-employee
+                  data-requires-hr
+                  hidden
+                >
+                  <span aria-hidden="true">+</span>
+                  New employee
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="employee-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Employee</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Job title</th>
+                    <th scope="col">Type</th>
+                    <th scope="col" data-salary-column hidden>Salary</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Hire date</th>
+                    <th scope="col" data-actions-column hidden>Actions</th>
+                  </tr>
+                </thead>
+                <tbody data-employee-body>
+                  <tr>
+                    <td class="table-message" colspan="7">
+                      Loading employees...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p
+              class="table-feedback"
+              data-employee-feedback
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      class="employee-dialog"
+      data-employee-dialog
+      aria-labelledby="employee-dialog-title"
+    >
+      <form class="employee-form" data-employee-form novalidate>
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">EMPLOYEE RECORD</p>
+            <h2 id="employee-dialog-title" data-employee-dialog-title>
+              New Employee
+            </h2>
+          </div>
+          <button
+            class="dialog-close"
+            type="button"
+            data-close-employee-dialog
+            aria-label="Close dialog"
+          >
+            &#215;
+          </button>
+        </div>
+        <input type="hidden" name="departmentId" data-employee-department />
+        <div class="employee-form-grid">
+          <div class="field">
+            <label for="employee-full-name">Full name</label>
+            <input
+              id="employee-full-name"
+              name="fullName"
+              type="text"
+              minlength="3"
+              maxlength="100"
+              required
+              aria-describedby="employee-full-name-error"
+            />
+            <span
+              id="employee-full-name-error"
+              class="field-error"
+              data-employee-error="fullName"
+            ></span>
+          </div>
+          <div class="field">
+            <label for="employee-email">Email</label>
+            <input
+              id="employee-email"
+              name="email"
+              type="email"
+              maxlength="120"
+              required
+              aria-describedby="employee-email-error"
+            />
+            <span
+              id="employee-email-error"
+              class="field-error"
+              data-employee-error="email"
+            ></span>
+          </div>
+          <div class="field">
+            <label for="employee-job-title"
+              >Job title <span class="optional">Optional</span></label
+            >
+            <input
+              id="employee-job-title"
+              name="jobTitle"
+              type="text"
+              maxlength="80"
+              aria-describedby="employee-job-title-error"
+            />
+            <span
+              id="employee-job-title-error"
+              class="field-error"
+              data-employee-error="jobTitle"
+            ></span>
+          </div>
+          <div class="field">
+            <label for="employee-employment-type">Employment type</label>
+            <select
+              id="employee-employment-type"
+              name="employmentType"
+              required
+              aria-describedby="employee-employment-type-error"
+            >
+              <option value="FULL_TIME">Full time</option>
+              <option value="PART_TIME">Part time</option>
+              <option value="CONTRACT">Contract</option>
+            </select>
+            <span
+              id="employee-employment-type-error"
+              class="field-error"
+              data-employee-error="employmentType"
+            ></span>
+          </div>
+          <div class="field" data-salary-field hidden>
+            <label for="employee-salary"
+              >Salary <span class="optional">Optional</span></label
+            >
+            <input
+              id="employee-salary"
+              name="salary"
+              type="number"
+              min="0"
+              step="0.01"
+              aria-describedby="employee-salary-error"
+            />
+            <span
+              id="employee-salary-error"
+              class="field-error"
+              data-employee-error="salary"
+            ></span>
+          </div>
+          <div class="field">
+            <label for="employee-hire-date">Hire date</label>
+            <input
+              id="employee-hire-date"
+              name="hireDate"
+              type="date"
+              required
+              aria-describedby="employee-hire-date-error"
+            />
+            <span
+              id="employee-hire-date-error"
+              class="field-error"
+              data-employee-error="hireDate"
+            ></span>
+          </div>
+          <div class="checkbox-field">
+            <input id="employee-active" name="active" type="checkbox" checked />
+            <label for="employee-active">Active employee</label>
+          </div>
+        </div>
+        <p
+          class="dialog-feedback"
+          data-employee-dialog-feedback
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="dialog-actions">
+          <button class="secondary-button" type="button" data-cancel-employee>
+            Cancel
+          </button>
+          <button class="primary-button" type="submit" data-save-employee>
+            Save employee
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="page-footer">
+      <span>StaffHub</span>
+      <span>Internal directory</span>
+    </footer>
+  </body>
+</html>
